@@ -1,26 +1,30 @@
 package com.example.styleqapp
 
+import android.R.attr.fontFamily
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.example.styleqapp.ui.theme.StyleQAppTheme
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import com.example.styleqapp.ui.theme.StyleQAppTheme
 import kotlinx.coroutines.delay
+import com.example.styleqapp.ui.theme.StyleQAppTheme
+
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,7 +42,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-
+val PlayfairDisplay = FontFamily(
+Font (R.font.Playfair)
+)
 
 @Composable
 fun SplashScreen(modifier: Modifier = Modifier,onNavigate: () -> Unit) {
@@ -53,8 +59,18 @@ fun SplashScreen(modifier: Modifier = Modifier,onNavigate: () -> Unit) {
         contentAlignment = Alignment.Center
     ) {
         Row {
-            Text("Style", fontSize = 40.sp, color = Color.White, fontWeight = FontWeight.Bold)
-            Text("Q", fontSize = 40.sp, color = Color.Yellow, fontWeight = FontWeight.Bold)
+            Text("Style",
+                fontSize = 40.sp,
+                color = Color.White,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = FontFamily.SansSerif
+            )
+            Text("Q",
+                fontSize = 40.sp,
+                color = Color.Yellow,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = FontFamily.SansSerif
+            )
         }
     }
 }
